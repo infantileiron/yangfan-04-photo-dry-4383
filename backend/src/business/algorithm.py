@@ -12,24 +12,30 @@ from .photo_recipe import (
 )
 
 
+def fit_variants(train: list, selection: list) -> dict:
+    variants = {}
+    for interactions in INTERACTION_SUBSETS:
+        model = make_pipeline(StandardScaler(), Ridge(alpha=2.0))
+        model.fit(design(train, interactions), targets(train))
+        predicted = model.predict(design(selection, interactions))
+        mae = float(np.mean(np.abs(targets(selection) - predicted)))
+        variants[interactions] = (model, mae)
+    return variants
+
+
+def chosen_subset(variants: dict) -> tuple:
+    return min(variants, key=lambda subset: (round(variants[subset][1], 6), len(subset)))
+
+
 def analyze(rows: list[dict], parameter: float) -> dict:
     if not 50 <= parameter <= 95:
         raise ValueError("目标校准覆盖率应在 50% 到 95% 之间。")
     history, candidates = parse_trials(rows)
     train, selection, calibration = chronological_split(history)
-    train_actual = targets(train)
-    selection_actual = targets(selection)
 
-    variants = {}
-    for interactions in INTERACTION_SUBSETS:
-        model = make_pipeline(StandardScaler(), Ridge(alpha=2.0))
-        model.fit(design(train, interactions), train_actual)
-        predicted = model.predict(design(selection, interactions))
-        mae = float(np.mean(np.abs(selection_actual - predicted)))
-        variants[interactions] = (model, mae)
-
+    variants = fit_variants(train, selection)
     baseline, baseline_mae = variants[()]
-    kept = min(variants, key=lambda subset: (round(variants[subset][1], 6), len(subset)))
+    kept = chosen_subset(variants)
     selected, selected_mae = variants[kept]
 
     calibration_errors = targets(calibration) - selected.predict(

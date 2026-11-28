@@ -37,3 +37,21 @@ def review_view(review):
 
 def audit_view(event):
     return {"actor": event.actor, "action": event.action, "subject": event.subject, "created_at": utc(event.created_at)}
+
+
+def slot_view(slot, order=None):
+    return {
+        "id": slot.id, "booth": slot.booth_code, "starts": slot.starts, "ends": slot.ends,
+        "is_open": slot.is_open, "sample_id": slot.sample_id,
+        "team": order.team if order else None, "order_key": order.key if order else None,
+    }
+
+
+def order_view(order, replayed=False):
+    return {
+        "key": order.key, "run_id": order.run_id, "team": order.team,
+        "slot_date": order.slot_date.isoformat(), "actor": order.actor,
+        "created_at": utc(order.created_at), "items": order.items, "replayed": replayed,
+        "selected": sum(1 for item in order.items if item["decision"] == "selected"),
+        "rejected": sum(1 for item in order.items if item["decision"] == "rejected"),
+    }

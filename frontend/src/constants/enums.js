@@ -8,4 +8,7 @@ export const auditActions = {
   run_failed: '计算失败',
   review_approve: '签发交接',
   review_hold: '暂缓交接',
+  retest_booked: '预约返测',
+  retest_slot_opened: '打开空档',
+  retest_slot_closed: '关闭空档',
 };

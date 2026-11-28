@@ -12,5 +12,10 @@ export const api = {
   review: (id, data) => request('/runs/' + id + '/review', { method: 'POST', body: data }),
   reviews: () => request('/reviews'),
   audit: () => request('/audit'),
+  booths: date => request('/retest/booths?date=' + date),
+  plan: data => request('/retest/plan', { method: 'POST', body: data }),
+  book: data => request('/retest/orders', { method: 'POST', body: data }),
+  orders: date => request('/retest/orders?date=' + date),
+  toggleSlot: (id, is_open) => request('/retest/slots/' + id, { method: 'POST', body: { is_open } }),
   download: path => request(path, { download: true }),
 };

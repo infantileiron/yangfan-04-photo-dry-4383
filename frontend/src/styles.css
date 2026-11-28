@@ -223,3 +223,35 @@ tbody tr:hover { background: var(--side); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.side-sub { margin-top: 1.35rem; }
+.side label { margin-bottom: .8rem; }
+.plan-actions { display: flex; gap: .55rem; align-items: center; white-space: nowrap; }
+.cond-input { min-width: 7.5em; padding: .4rem .5rem; }
+.prob {
+  display: inline-block; width: 3.4rem; height: .55rem; margin-right: .4rem;
+  background: var(--side); vertical-align: middle;
+}
+.prob i { display: block; width: var(--amount); height: 100%; background: var(--accent); }
+.booth-pick summary { font-weight: 600; }
+.booth-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .15rem .6rem;
+  padding: .55rem .2rem .2rem; font-weight: 400;
+}
+.booth-grid label { display: flex; align-items: center; gap: .3rem; font-weight: 400; white-space: nowrap; }
+.slots-scroll { max-height: 26rem; }
+.slots-grid th, .slots-grid td { padding: .4rem .5rem; min-width: 4.6rem; white-space: nowrap; }
+.slots-grid th[scope=row] { position: sticky; left: 0; background: var(--side); }
+.slot {
+  display: inline-block; min-width: 3.6rem; padding: .28rem .45rem; border: 1px solid var(--line);
+  border-radius: var(--radius); font-size: .8rem; text-align: center; background: var(--paper); color: var(--ink);
+}
+button.slot { cursor: pointer; }
+.slot.s-open { border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.slot.s-closed { color: var(--muted); background: var(--side); }
+.slot.s-booked { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
+.order { border: 1px solid var(--line); background: var(--paper); margin-bottom: .6rem; padding: .6rem .8rem; }
+.order summary { color: var(--ink); }
+.order h3 { margin-top: .9rem; }
+.order .table-scroll { margin-bottom: .5rem; }
+#plan-result h3 { margin-top: 1.2rem; }
